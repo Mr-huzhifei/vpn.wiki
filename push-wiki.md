@@ -5,20 +5,20 @@
 ## 前置条件
 
 1. 目标仓库的 GitHub Wiki 已初始化。若还没有页面，先在浏览器打开 <https://github.com/Mr-huzhifei/vpn/wiki/_new> 并创建一页。
-2. GitHub CLI 已登录（`gh auth login`），或准备一个对该仓库 Wiki 有写入权限的 token。
+2. 准备一个对该仓库 Wiki 有写入权限的 token；也可先执行 `gh auth login`，并在脚本参数中显式加 `--gh-auth`。
 3. 本机安装 Git。
 
-Token 获取顺序：`GITHUB_TOKEN` 环境变量、`GITHUB_TOKEN_FILE` 指定文件、`$HOME/.github_token`、最后尝试 `gh auth token`。脚本将 token 放在权限为 `600` 的临时文件中，通过临时 Git credential helper 提供，不把它写进远端 URL、Git 配置或命令行参数。
+默认只读取显式配置的 `GITHUB_TOKEN` 环境变量、`GITHUB_TOKEN_FILE` 指定文件，或 `$HOME/.github_token`。不会自动读取本机 `gh auth` 凭据；如明确要使用 GitHub CLI 当前登录身份，请显式运行 `sh docs/wiki/push-wiki.sh --gh-auth --dry-run`。确认预览后再去掉 `--dry-run` 发布。脚本将 token 放在权限为 `600` 的临时文件中，通过临时 Git credential helper 提供，不把它写进远端 URL、Git 配置或命令行参数。
 
 ## 先做安全预览
 
 在仓库根目录运行：
 
 ```sh
-sh docs/wiki/push-wiki.sh --dry-run
+sh docs/wiki/push-wiki.sh --gh-auth --dry-run
 ```
 
-预览会 clone Wiki、把源目录页面暂存到临时工作区并显示变更摘要，不会 commit 或 push。
+若使用 `GITHUB_TOKEN` 或 token 文件，则省略 `--gh-auth`。预览会 clone Wiki、把源目录页面暂存到临时工作区并显示变更摘要，不会 commit 或 push。
 
 自定义仓库或源目录：
 
